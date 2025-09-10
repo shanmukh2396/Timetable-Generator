@@ -1,0 +1,753 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container { 
+    max-width: 1400px; 
+    margin: 0 auto; 
+}
+
+h1 { 
+    text-align: center; 
+    color: #2c3e50; 
+    margin-bottom: 30px; 
+}
+
+.schedule-info { 
+    text-align: center; 
+    color: #7f8c8d; 
+    font-style: italic; 
+    margin-top: -15px; 
+    margin-bottom: 30px; 
+}
+
+/* Input Forms */
+.input-section { 
+    display: flex; 
+    gap: 20px; 
+    flex-wrap: wrap; 
+    justify-content: center; 
+    margin-bottom: 20px; 
+}
+
+.form-container { 
+    background: white; 
+    padding: 20px; 
+    border-radius: 10px; 
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+    min-width: 250px; 
+}
+
+.form-container h3 { 
+    margin-top: 0; 
+    color: #2c3e50; 
+    border-bottom: 2px solid #3498db; 
+    padding-bottom: 10px; 
+}
+
+input, select, button { 
+    display: block; 
+    width: 100%; 
+    padding: 10px; 
+    margin-bottom: 12px; 
+    box-sizing: border-box; 
+    border: 1px solid #ddd; 
+    border-radius: 6px; 
+    font-size: 1em; 
+}
+
+button { 
+    background-color: #3498db; 
+    color: white; 
+    border: none; 
+    cursor: pointer; 
+    font-weight: bold; 
+    transition: background-color 0.2s; 
+}
+
+button:hover { 
+    background-color: #2980b9; 
+}
+
+/* Management Tables */
+.management-section { 
+    display: flex; 
+    gap: 20px; 
+    flex-wrap: wrap; 
+    margin-bottom: 20px; 
+}
+
+.table-container { 
+    background: white; 
+    padding: 20px; 
+    border-radius: 10px; 
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+    flex: 1; 
+    min-width: 300px; 
+}
+
+table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    margin-top: 10px; 
+}
+
+th, td { 
+    border: 1px solid #ddd; 
+    padding: 12px; 
+    text-align: left; 
+}
+
+th { 
+    background-color: #2c3e50; 
+    color: white; 
+}
+
+tr:nth-child(even) { 
+    background-color: #f9f9f9; 
+}
+
+.delete-btn { 
+    background-color: #e74c3c; 
+    padding: 8px 12px; 
+    font-size: 0.9em; 
+}
+
+.delete-btn:hover { 
+    background-color: #c0392b; 
+}
+
+/* Control Section */
+.control-section { 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    gap: 20px; 
+    flex-wrap: wrap; 
+    margin: 30px 0; 
+    padding: 20px; 
+    background: white; 
+    border-radius: 10px; 
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+}
+
+.generate-btn { 
+    background-color: #27ae60; 
+    padding: 15px 30px; 
+    font-size: 1.1em; 
+}
+
+.generate-btn:hover { 
+    background-color: #219653; 
+}
+
+.clear-btn { 
+    background-color: #e67e22; 
+    padding: 15px 30px; 
+    font-size: 1.1em; 
+}
+
+.clear-btn:hover { 
+    background-color: #d35400; 
+}
+
+.download-btn { 
+    background-color: #9b59b6; 
+    padding: 15px 30px; 
+    font-size: 1.1em; 
+}
+
+.download-btn:hover { 
+    background-color: #8e44ad; 
+}
+
+.download-btn:disabled { 
+    background-color: #bdc3c7; 
+    cursor: not-allowed; 
+}
+
+.validate-btn { 
+    background-color: #e74c3c; 
+    padding: 15px 30px; 
+    font-size: 1.1em; 
+}
+
+.validate-btn:hover { 
+    background-color: #c0392b; 
+}
+
+/* Toggle Switch */
+.view-toggle { 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    font-weight: bold; 
+}
+
+.switch { 
+    position: relative; 
+    display: inline-block; 
+    width: 140px; 
+    height: 34px; 
+}
+
+.switch input { 
+    opacity: 0; 
+    width: 0; 
+    height: 0; 
+}
+
+.slider { 
+    position: absolute; 
+    cursor: pointer; 
+    top: 0; 
+    left: 0; 
+    right: 0; 
+    bottom: 0; 
+    background-color: #3498db; 
+    transition: .4s; 
+    border-radius: 34px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    padding: 0 10px; 
+    color: white; 
+    font-weight: bold; 
+}
+
+.slider:before { 
+    position: absolute; 
+    content: ""; 
+    height: 26px; 
+    width: 60px; 
+    left: 4px; 
+    bottom: 4px; 
+    background-color: white; 
+    transition: .4s; 
+    border-radius: 34px; 
+    z-index: 1; 
+}
+
+input:checked + .slider { 
+    background-color: #9b59b6; 
+}
+
+input:checked + .slider:before { 
+    transform: translateX(70px); 
+}
+
+.toggle-label { 
+    z-index: 2; 
+    font-size: 0.8em; 
+    text-shadow: 0px 0px 2px rgba(0,0,0,0.2); 
+}
+
+.toggle-label.class { 
+    color: #3498db; 
+}
+
+input:checked ~ .slider .toggle-label.class { 
+    color: white; 
+}
+
+.toggle-label.faculty { 
+    color: white; 
+}
+
+input:checked ~ .slider .toggle-label.faculty { 
+    color: #9b59b6; 
+}
+
+/* Selectors */
+.selector-container { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 5px; 
+    min-width: 150px; 
+}
+
+.selector-container label { 
+    font-weight: bold; 
+    color: #2c3e50; 
+    font-size: 0.9em; 
+}
+
+.selector-container select { 
+    padding: 8px; 
+    border: 1px solid #ddd; 
+    border-radius: 6px; 
+    background: white; 
+}
+
+/* Multi-select checkboxes */
+.multi-select-container { 
+    margin-bottom: 15px; 
+}
+
+.multi-select-container label { 
+    display: block; 
+    margin-bottom: 8px; 
+    font-weight: bold; 
+    color: #2c3e50; 
+}
+
+.class-checkbox { 
+    display: flex; 
+    align-items: center; 
+    margin-bottom: 5px; 
+    padding: 5px; 
+    border-radius: 4px; 
+    transition: background-color 0.2s; 
+}
+
+.class-checkbox:hover { 
+    background-color: #f8f9fa; 
+}
+
+.class-checkbox input { 
+    margin-right: 8px; 
+    width: auto; 
+    display: inline; 
+}
+
+.class-checkbox label { 
+    margin: 0; 
+    font-weight: normal; 
+    cursor: pointer; 
+}
+
+/* Timetable Output */
+.timetable-container { 
+    margin-top: 30px; 
+}
+
+.timetable-header { 
+    text-align: center; 
+    margin-bottom: 20px; 
+    padding: 15px; 
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+    color: white; 
+    border-radius: 10px; 
+}
+
+.timetable-header h2 { 
+    margin: 0; 
+    font-size: 1.8em; 
+}
+
+.timetable-header h3 { 
+    margin: 5px 0 0 0; 
+    font-size: 1.2em; 
+    opacity: 0.9; 
+}
+
+.week-timetable { 
+    width: 100%; 
+    border-collapse: collapse; 
+    background: white; 
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+    border-radius: 10px; 
+    overflow: hidden; 
+}
+
+.week-timetable th { 
+    background-color: #2c3e50; 
+    color: white; 
+    padding: 15px; 
+    text-align: center; 
+    font-weight: bold; 
+}
+
+.week-timetable td { 
+    border: 1px solid #ddd; 
+    padding: 12px; 
+    text-align: center; 
+    vertical-align: top; 
+    height: 90px; 
+    width: 14.28%; 
+}
+
+.time-cell { 
+    background-color: #f8f9fa; 
+    font-weight: bold; 
+}
+
+.break-cell { 
+    background-color: #fff3cd; 
+    color: #856404; 
+    font-style: italic; 
+    font-weight: bold; 
+}
+
+.lunch-cell { 
+    background-color: #ffeaa7; 
+    color: #d35400; 
+    font-weight: bold; 
+}
+
+.slot { 
+    margin-bottom: 8px; 
+    padding: 8px; 
+    border-radius: 6px; 
+    background-color: #e8f4fc; 
+    border-left: 4px solid #3498db; 
+    text-align: left; 
+    font-size: 0.9em; 
+}
+
+.slot.faculty-view { 
+    background-color: #fce8f4; 
+    border-left: 4px solid #9b59b6; 
+}
+
+.slot strong { 
+    display: block; 
+    margin-bottom: 4px; 
+}
+
+/* Responsive Design */
+@media(max-width: 768px) { 
+    .input-section, .management-section { 
+        flex-direction: column; 
+    }
+}
+
+.form-divider { 
+    margin: 15px 0; 
+    border: none; 
+    border-top: 1px solid #ddd; 
+}
+
+.help-text { 
+    font-size: 0.8em; 
+    color: #7f8c8d; 
+    margin: 5px 0 0 0; 
+    font-style: italic; 
+}
+
+.bulk-success { 
+    background-color: #d4edda; 
+    color: #155724; 
+    padding: 10px; 
+    border-radius: 5px; 
+    margin-top: 10px; 
+    border: 1px solid #c3e6cb; 
+}
+
+.bulk-error { 
+    background-color: #f8d7da; 
+    color: #721c24; 
+    padding: 10px; 
+    border-radius: 5px; 
+    margin-top: 10px; 
+    border: 1px solid #f5c6cb; 
+}
+
+/* Animation for new items */
+@keyframes highlight { 
+    0% { background-color: #d4edda; } 
+    100% { background-color: transparent; } 
+}
+
+.highlight-new { 
+    animation: highlight 2s ease; 
+}
+
+.room-select-container { 
+    margin-bottom: 12px; 
+}
+
+.room-select-container label { 
+    display: block; 
+    margin-bottom: 5px; 
+    font-weight: bold; 
+    color: #2c3e50; 
+    font-size: 0.9em; 
+}
+
+.room-select-container select { 
+    width: 100%; 
+    padding: 8px; 
+    border: 1px solid #ddd; 
+    border-radius: 6px; 
+    background: white; 
+}
+
+.class-room-pair { 
+    background-color: #e8f4fc; 
+    border-left: 4px solid #3498db; 
+    padding: 8px; 
+    margin: 5px 0; 
+    border-radius: 4px; 
+}
+
+/* All Timetables Container */
+.all-timetables-container { 
+    margin-top: 40px; 
+    padding: 25px; 
+    background: white; 
+    border-radius: 12px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+}
+
+.all-timetables-container h2 { 
+    text-align: center; 
+    color: #2c3e50; 
+    margin-bottom: 25px; 
+    font-size: 2em; 
+    border-bottom: 3px solid #3498db; 
+    padding-bottom: 15px; 
+}
+
+/* Timetables Grid */
+.timetables-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); 
+    gap: 25px; 
+    margin-top: 20px; 
+}
+
+/* Individual Class Timetable */
+.class-timetable { 
+    background: white; 
+    border-radius: 12px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+    padding: 20px; 
+    border: 2px solid #e9ecef; 
+    transition: transform 0.3s ease, box-shadow 0.3s ease; 
+}
+
+.class-timetable:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15); 
+}
+
+.class-timetable-header { 
+    text-align: center; 
+    margin-bottom: 20px; 
+    padding: 15px; 
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+    color: white; 
+    border-radius: 8px; 
+}
+
+.class-timetable-header h3 { 
+    margin: 0; 
+    font-size: 1.4em; 
+    font-weight: 400; 
+}
+
+.class-timetable-header h4 { 
+    margin: 5px 0 0 0; 
+    font-size: 1.1em; 
+    opacity: 0.9; 
+    font-weight: 300; 
+}
+
+/* Compact timetable for grid view */
+.compact-timetable { 
+    width: 100%; 
+    border-collapse: collapse; 
+    font-size: 0.85em; 
+}
+
+.compact-timetable th { 
+    background: linear-gradient(135deg, #2c3e50, #34495e); 
+    color: white; 
+    padding: 12px; 
+    text-align: center; 
+    font-weight: 600; 
+    font-size: 0.9em; 
+}
+
+.compact-timetable td { 
+    border: 1px solid #e9ecef; 
+    padding: 10px; 
+    text-align: center; 
+    vertical-align: top; 
+    height: 70px; 
+}
+
+.compact-time-cell { 
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef); 
+    font-weight: bold; 
+    color: #2c3e50; 
+    font-size: 0.9em; 
+}
+
+.compact-slot { 
+    padding: 6px; 
+    border-radius: 4px; 
+    background: linear-gradient(135deg, #e8f4fc, #d6eaf8); 
+    border-left: 3px solid #3498db; 
+    text-align: left; 
+    font-size: 0.8em; 
+    margin-bottom: 4px; 
+}
+
+.compact-slot strong { 
+    display: block; 
+    margin-bottom: 2px; 
+    font-size: 0.9em; 
+}
+
+/* Download buttons for individual timetables */
+.download-class-btn { 
+    background: linear-gradient(135deg, #27ae60, #219653); 
+    color: white; 
+    border: none; 
+    padding: 10px 20px; 
+    border-radius: 6px; 
+    cursor: pointer; 
+    font-weight: bold; 
+    margin-top: 15px; 
+    width: 100%; 
+    transition: all 0.3s ease; 
+}
+
+.download-class-btn:hover { 
+    background: linear-gradient(135deg, #219653, #1e8449); 
+    transform: translateY(-2px); 
+}
+
+/* Print styles for multiple timetables */
+@media print { 
+    .all-timetables-container { 
+        box-shadow: none; 
+        border: 1px solid #000; 
+    }
+}
+
+/* Responsive adjustments */
+@media(max-width: 1024px) { 
+    .timetables-grid { 
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+        gap: 20px; 
+    } 
+}
+
+@media (max-width: 768px) { 
+    .timetables-grid { 
+        grid-template-columns: 1fr; 
+        gap: 15px; 
+    }
+}
+
+/* Faculty timetable specific styles */
+.faculty-timetable-view.compact-slot { 
+    background: linear-gradient(135deg, #fce8f4, #f8d7e6); 
+    border-left: 3px solid #9b59b6; 
+}
+
+/* Room availability indicator */
+.room-availability { 
+    display: inline-block; 
+    padding: 2px 6px; 
+    border-radius: 3px; 
+    font-size: 0.75em; 
+    margin-left: 4px; 
+    background: #e8f4fc; 
+    color: #3498db; 
+}
+
+/* Timetable actions */
+.timetable-actions { 
+    display: flex; 
+    gap: 10px; 
+    margin-top: 15px; 
+}
+
+.timetable-actions button { 
+    flex: 1; 
+    padding: 8px 12px; 
+    font-size: 0.85em; 
+}
+
+/* Loading animation */
+.loading-timetable { 
+    opacity: 0.7; 
+    animation: pulse 1.5s infinite; 
+}
+
+@keyframes pulse { 
+    0% { opacity: 0.7; } 
+    50% { opacity: 1; } 
+    100% { opacity: 0.7; } 
+}
+
+/* Scroll to top button */
+.scroll-to-top { 
+    position: fixed; 
+    bottom: 30px; 
+    right: 30px; 
+    background: linear-gradient(135deg, #3498db, #2980b9); 
+    color: white; 
+    border: none; 
+    border-radius: 50%; 
+    width: 50px; 
+    height: 50px; 
+    cursor: pointer; 
+    display: none; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 1.5em; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
+    transition: all 0.3s ease; 
+    z-index: 1000; 
+}
+
+.scroll-to-top:hover { 
+    background: linear-gradient(135deg, #2980b9, #2573a7); 
+    transform: translateY(-3px); 
+}
+
+/* Statistics panel */
+.timetable-stats { 
+    background: #f8f9fa; 
+    padding: 15px; 
+    border-radius: 8px; 
+    margin-bottom: 20px; 
+    border-left: 4px solid #3498db; 
+}
+
+.timetable-stats h4 { 
+    margin: 0 0 10px 0; 
+    color: #2c3e50; 
+}
+
+.stats-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
+    gap: 15px; 
+}
+
+.stat-item { 
+    text-align: center; 
+    padding: 10px; 
+    background: white; 
+    border-radius: 6px; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+}
+
+.stat-value { 
+    font-size: 1.5em; 
+    font-weight: bold; 
+    color: #3498db; 
+}
+
+.stat-label { 
+    font-size: 0.9em; 
+    color: #7f8c8d; 
+}
+
+.class-stats {
+    font-size: 0.9em;
+    color: #7f8c8d;
+    text-align: center;
+    margin-top: 10px;
+}

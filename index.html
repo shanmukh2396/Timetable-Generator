@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Timetable Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- INJECT_CSS -->
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 Advanced Timetable Generator</h1>
+        <p class="schedule-info">Schedule: 1-hour periods • 10-min break • 1-hour lunch • No breaks after lunch</p>
+
+        <!-- Input Forms Section -->
+        <!-- Input Forms Section -->
+        <div class="input-section">
+    <!-- Faculty + Room FIRST -->
+            <div class="form-container">
+                <h3>Add Faculty</h3>
+                <input type="text" id="facultyName" placeholder="Faculty Name">
+                <button onclick="addFaculty()">Add Faculty</button>
+        
+                <h3>Add Room</h3>
+                <input type="text" id="roomName" placeholder="Room Number">
+                <button onclick="addRoom()">Add Room</button>
+            </div>
+
+    <!-- Class + Room SECOND -->
+            <div class="form-container">
+                <h3>Add Class with Room</h3>
+                <input type="text" id="className" placeholder="Class Name (e.g., CS-2024)">
+        
+                <div class="form-group">
+                <label for="classRoom">Assign Room:</label>
+                <select id="classRoom">
+                    <option value="">Select Room</option>
+                    <!-- Rooms will be inserted here -->
+                </select>
+                </div>
+        
+                <button onclick="addClass()">Add Class</button>
+            </div>
+
+    <!-- Subject THIRD -->
+            <div class="form-container">
+                <h3>Add Subject</h3>
+                <input type="text" id="subjectName" placeholder="Subject Name">
+        
+                <div class="form-group">
+                    <label for="subjectFaculty">Faculty:</label>
+                    <select id="subjectFaculty">
+                    <option value="">Select Faculty</option>
+                <!-- Faculty options will be inserted here -->
+                    </select>
+                </div>
+        
+                <div class="multi-select-container">
+                    <label>Select Classes:</label>
+                    <div id="classesCheckboxContainer">
+                <!-- Classes checkboxes will be inserted here -->
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="subjectHours">Hours per Week:</label>
+                    <input type="number" id="subjectHours" placeholder="Hours per week" min="1" max="40">
+                </div>
+
+                <button onclick="addSubjectWithValidation()">Add Subject</button>
+            </div>
+        </div>
+
+
+        <hr>
+
+        <!-- Data Management Tables -->
+<div class="management-section">
+    <!-- Faculty FIRST -->
+    <div class="table-container">
+        <h3>Faculty</h3>
+        <table id="facultyTable">
+            <thead>
+                <tr><th>Name</th><th>Action</th></tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <!-- Rooms SECOND -->
+    <div class="table-container">
+        <h3>Rooms</h3>
+        <table id="roomsTable">
+            <thead>
+                <tr><th>Name</th><th>Action</th></tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <!-- Classes THIRD -->
+    <div class="table-container">
+        <h3>Classes with Rooms</h3>
+        <table id="classesTable">
+            <thead>
+                <tr><th>Class Name</th><th>Room</th><th>Action</th></tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <!-- Subjects LAST -->
+    <div class="table-container">
+        <h3>Subjects</h3>
+        <table id="subjectsTable">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Faculty</th>
+                    <th>Classes</th>
+                    <th>Hours/Week</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</div>
+
+        <hr>
+
+        <!-- Control Section -->
+        <div class="control-section">
+            <button onclick="generateTimetable()" class="generate-btn">Generate Timetable</button>
+            <button onclick="clearAllData()" class="clear-btn">Clear All Data</button>
+            <button onclick="validateTimetable()" class="validate-btn">Validate Timetable</button>
+            
+            <div class="view-toggle">
+                <span>View: </span>
+                <label class="switch">
+                    <input type="checkbox" id="viewToggle" onchange="toggleTimetableView()">
+                    <span class="slider round">
+                        <span class="toggle-label class">Class</span>
+                        <span class="toggle-label faculty">Faculty</span>
+                    </span>
+                </label>
+            </div>
+
+            <div id="classSelectorContainer" class="selector-container">
+                <label for="classSelector">Select Class:</label>
+                <select id="classSelector" onchange="renderSelectedTimetable()"></select>
+            </div>
+
+            <div id="facultySelectorContainer" class="selector-container" style="display: none;">
+                <label for="facultySelector">Select Faculty:</label>
+                <select id="facultySelector" onchange="renderSelectedTimetable()"></select>
+            </div>
+
+            <button onclick="downloadAllTimetables()" class="download-btn" id="downloadAllBtn" disabled>Download All Timetables</button>
+        </div>
+
+        <!-- Individual Timetable Display -->
+        <div id="timetableOutput" class="timetable-container">
+            <p>No timetable generated yet. Add data and click "Generate Timetable".</p>
+        </div>
+
+        <!-- All Class Timetables Section -->
+        <div id="allTimetablesContainer" class="all-timetables-container" style="display: none;">
+            <h2>All Class Timetables</h2>
+            <div id="allClassTimetables" class="timetables-grid"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <!-- INJECT_JS -->
+</body>
+</html>
